@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results - GenZ Blog</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<div class="container">
+  <div style="padding:40px 0 0"><div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Search Results</span></div></div>
+  <div class="archive-header">
+    <h1 class="archive-title">Search Results</h1>
+    <p class="archive-count" id="searchSummary">Showing results for your query</p>
+    <form style="display:flex;max-width:480px;margin-top:20px;border:1px solid var(--border);border-radius:100px;overflow:hidden;background:var(--bg2)" onsubmit="event.preventDefault();">
+      <input id="searchInput" type="text" placeholder="Search articles…" style="flex:1;background:none;border:none;outline:none;padding:12px 20px;font-size:14px;color:var(--text)">
+      <button type="submit" style="padding:12px 24px;background:var(--accent);color:#000;font-weight:700;font-size:12px;text-transform:uppercase;border-radius:100px;margin:4px">Search</button>
+    </form>
+  </div>
+
+  <div class="blog-layout">
+    <div>
+      <div class="blog-list">
+        <a href="single-sidebar.html" class="card" style="display:flex;gap:0;overflow:hidden">
+          <div class="card-img" style="flex:0 0 200px;aspect-ratio:auto"><div class="img-placeholder p1" style="height:140px"></div></div>
+          <div class="card-body"><div class="card-tags"><span class="tag tag-accent">#Travel</span></div><h3 class="card-title">Self-observation is the first step of inner unfolding</h3><div class="card-meta"><span class="card-date">Nov 25, 2022</span><span class="card-read">3 min</span></div></div>
+        </a>
+        <a href="single-sidebar.html" class="card" style="display:flex;gap:0;overflow:hidden">
+          <div class="card-img" style="flex:0 0 200px;aspect-ratio:auto"><div class="img-placeholder p2" style="height:140px"></div></div>
+          <div class="card-body"><div class="card-tags"><span class="tag">#Design</span></div><h3 class="card-title">Being unique is better than being perfect</h3><div class="card-meta"><span class="card-date">Sep 27, 2022</span><span class="card-read">6 min</span></div></div>
+        </a>
+        <a href="single-sidebar.html" class="card" style="display:flex;gap:0;overflow:hidden">
+          <div class="card-img" style="flex:0 0 200px;aspect-ratio:auto"><div class="img-placeholder p3" style="height:140px"></div></div>
+          <div class="card-body"><div class="card-tags"><span class="tag">#Lifestyle</span></div><h3 class="card-title">Every day, in every city and town across the country</h3><div class="card-meta"><span class="card-date">Sep 10, 2022</span><span class="card-read">4 min</span></div></div>
+        </a>
+      </div>
+      <div class="pagination">
+        <a href="#" class="page-btn">←</a><a href="#" class="page-btn active">1</a><a href="#" class="page-btn">2</a><a href="#" class="page-btn">→</a>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3 class="sidebar-title">Refine Search</h3>
+        <div class="tag-cloud">
+          <a href="#" class="tag">#Travel</a><a href="#" class="tag">#Design</a><a href="#" class="tag">#Food</a><a href="#" class="tag">#Lifestyle</a>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <h3 class="sidebar-title">Popular Posts</h3>
+        <a href="single-sidebar.html" class="sidebar-post"><div class="sidebar-post-img"><div class="img-placeholder p4" style="height:60px;border-radius:4px"></div></div><div><div class="sidebar-post-title">Your voice, your mind, your story</div><div class="sidebar-post-date">15 April 2022</div></div></a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div id="footer-placeholder"></div>
+<script src="components.js"></script><script src="main.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if (q) {
+    document.getElementById('searchSummary').textContent = `Showing results for "${q}"`;
+    document.getElementById('searchInput').value = q;
+  }
+</script>
+</body>
+</html>
